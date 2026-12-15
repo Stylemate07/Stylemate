@@ -98,8 +98,12 @@ footer{background:#171914;color:#f4f1e9;padding:50px 0 25px}.footer-top{display:
     <div class="section-head"><div><div class="eyebrow">More style, more you</div><h2>Find your level.</h2></div><p>Memberships are planned features. No payment is collected in this preview.</p></div>
     <div class="plans">
       <div class="plan"><div class="eyebrow">Start here</div><h3>Free</h3><div class="price">A$0</div><p>Explore style edits, try the outfit idea generator and save inspiration on your device.</p><button class="btn outline" onclick="notify('You are already exploring the free STYLEMATE preview.')">Explore free</button></div>
-      <div class="plan featured"><div class="eyebrow">For your everyday</div><h3>Style Plus</h3><div class="price">Coming soon</div><p>Planned: more outfit ideas, personalised style boards and expanded wardrobe tools.</p><button class="btn" onclick="notify('Style Plus is not accepting payments yet.')">Coming soon</button></div>
-      <div class="plan"><div class="eyebrow">The full experience</div><h3>Style Pro</h3><div class="price">Coming soon</div><p>Planned: advanced AI styling, photo outfit feedback and premium recommendations.</p><button class="btn outline" onclick="notify('Style Pro is not accepting payments yet.')">Coming soon</button></div>
+      <div class="plan featured"><div class="eyebrow">For your everyday</div><h3>Style Plus</h3><div class="price">A$9.99/month</div>
+<p>Unlimited AI outfit ideas, personalised style boards, wardrobe tools and member-only fashion content.</p>
+<a class="btn" href="https://payhip.com/b/y7lJ0" target="_blank">Join Style Plus</a>
+      <div class="plan"><div class="eyebrow">The full experience</div><h3>Style Pro</h3><div class="price">A$19.99/month</div>
+<p>Everything in Style Plus plus premium AI styling, wardrobe organisation and exclusive recommendations.</p>
+<a class="btn outline" href="https://payhip.com/b/gAF2d" target="_blank">Join Style Pro</a>
     </div>
   </div>
 </section>
@@ -124,7 +128,6 @@ function getSaved(){try{return JSON.parse(localStorage.getItem('stylemate_saved'
 function renderSaved(){const items=getSaved();$('#savedList').textContent=items.length?items.map(x=>'♥  '+x).join('  ·  '):'No saved pieces yet. Tap a heart on a style you like.'}
 document.querySelectorAll('[data-save]').forEach(btn=>btn.addEventListener('click',()=>{let a=getSaved(),name=btn.dataset.save;if(a.includes(name)){a=a.filter(x=>x!==name);btn.textContent='♡';notify('Removed from your saved styles.')}else{a.push(name);btn.textContent='♥';notify('Saved to your style list.')}localStorage.setItem('stylemate_saved',JSON.stringify(a));renderSaved()}));
 renderSaved();
-document.querySelectorAll('.demo-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();notify('This is a demo collection. Retailer affiliate links will be added after approval.')}))
 $('#generate').addEventListener('click',()=>{const o=$('#occasion').value,v=$('#vibe').value,c=$('#colour').value;let outfit;if(v==='Streetwear')outfit='Try relaxed-fit trousers or cargos, a clean graphic tee or hoodie, and fresh sneakers.';else if(v==='Minimal')outfit='Build around a well-fitted basic top, straight-leg trousers, simple shoes and one understated accessory.';else if(v==='Smart casual')outfit='Pair tailored trousers with a neat shirt or knit, clean shoes and a simple layer.';else outfit='Go for comfortable denim or relaxed pants, a simple top and versatile sneakers.';const palette=c==='Earth tones'?'Try olive, cream, tan and chocolate.':c==='Black & white'?'Keep it crisp with black, white and grey.':c==='Colour pop'?'Keep most pieces neutral and add one standout colour.':c==='Monochrome'?'Use different shades and textures of one colour.':'Build with cream, grey, black and soft neutrals.';$('#result').innerHTML='<strong>Your '+o.toLowerCase()+' look</strong><br>'+outfit+'<br>'+palette+'<small>Style direction generated in your browser. These are general ideas, not product-specific recommendations.</small>';$('#result').style.display='block'});
 $('#photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){notify('Please choose an image file.');return}const u=URL.createObjectURL(f);$('#preview').src=u;$('#preview').style.display='inline-block';notify('Photo preview loaded on this device.')});
 </script>
